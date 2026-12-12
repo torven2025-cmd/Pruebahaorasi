@@ -185,6 +185,19 @@ h3.sub{margin-top:20px}
 @keyframes bdgHue{0%,100%{filter:hue-rotate(0deg)}50%{filter:hue-rotate(40deg)}}
 @keyframes bdgTw{0%,100%{transform:scale(.2) rotate(0);opacity:0}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
 @media (prefers-reduced-motion:reduce){.bdg,.bdg *,.bdg::before{animation:none!important}}
+
+.gvp{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.gvp .av{width:44px;height:44px;font-size:18px}
+.gvl{display:grid;gap:6px;margin-top:10px}.gvl button{display:flex;align-items:center;gap:10px;justify-content:flex-start;text-align:left;background:var(--sf2);border:1px solid var(--bd);color:var(--tx);min-height:46px;font-weight:500}.gvl button:hover{background:var(--sf3);border-color:var(--bd2)}.gvl button b{font-weight:700}.gvl button span.muted{margin-left:auto;font-size:13px}
+.gvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-bottom:14px}
+.gvt{background:var(--sf);border:1px solid var(--bd);border-left:4px solid var(--c);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.gvt h3{margin:0;font-size:15px;display:flex;align-items:baseline;gap:8px}.gvt h3 small{margin-left:auto;color:var(--mu);font-weight:500}
+.gvt .cur{font-size:26px;font-weight:700;line-height:1.1;color:var(--c)}
+.gvt input{width:100%;font-size:17px;min-height:44px}
+.gvt .ch{display:flex;gap:6px;flex-wrap:wrap}.gvt .ch button{min-height:32px;padding:3px 10px;font-size:13px;background:var(--sf2);border:1px solid var(--bd2);color:var(--tx)}.gvt .ch button:hover{border-color:var(--c);background:var(--sf3)}
+.gvt .ac{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.gvt .ac.two{grid-template-columns:1fr 1fr}.gvt .ac button{min-height:42px;padding:6px 8px}
+.gvb{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--sf2);border:1px solid var(--bd2);border-radius:12px;padding:12px 14px;margin-bottom:14px;z-index:3}
+.gvh{display:grid;gap:6px}.gvh div{display:flex;gap:10px;align-items:center;background:var(--sf2);border:1px solid var(--bd);border-radius:8px;padding:8px 12px}.gvh div span{flex:1}
+@media(max-width:600px){.gvg{grid-template-columns:1fr}}
 </style>
 </head><body>
 <div id=gate class=pn><div class=brand><span class=lg>B</span><div><b>Base Rush</b><small>Panel de administración</small></div></div><h2>Acceso restringido</h2><p class=muted style="margin:0 0 12px">Escribe la clave de administrador para continuar.</p><div class=row><input id=gk class=grow type=password inputmode=numeric autocomplete=off placeholder="Clave de administrador" aria-label="Clave"><button id=gb>Entrar</button></div><div id=gm class=msg></div></div>
@@ -220,8 +233,8 @@ function badgeHTML(b,s){if(!b)return '';const r=BD_RFX[b.rarity]?b.rarity:'commo
  return `<div class="${cl.join(' ')}" style="${v.join(';')}"><s class=halo></s><i class=ring></i><i class=core>${inner}</i><em></em><u class=a>✦</u><u class=b>✦</u><u class=c>✦</u><u class=d>✦</u>${orn}${rib}</div>`}
 
 const RN={common:'Común',rare:'Rara',epic:'Épica',legendary:'Legendaria',mythic:'Mítica'};
-const TABS=[['res','Resumen'],['pl','Jugadores'],['fb','Comentarios'],['pg','Pagos'],['wd','Bolsa'],['ps','Pase'],['rf','Referidos'],['ad','Publicidad'],['bd','Insignias'],['co','Correos'],['sk','Skins'],['ev','Eventos'],['tn','Torneo'],['nt','Avisos'],['ac','Anti-trampas'],['er','Errores'],['pr','Lanzamiento'],['cf','Configuración']];
-const ICO={"res": "<rect x=3 y=3 width=7 height=9 rx=1 /><rect x=14 y=3 width=7 height=5 rx=1 /><rect x=14 y=12 width=7 height=9 rx=1 /><rect x=3 y=16 width=7 height=5 rx=1 />", "pl": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=9 cy=7 r=4 /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/>", "fb": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>", "nt": "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>", "pg": "<rect x=2 y=5 width=20 height=14 rx=2 /><path d=\"M2 10h20\"/>", "wd": "<path d=\"M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2 3 7h18z\"/>", "ps": "<path d=\"m2 4 3 12h14l3-12-6 7-4-7-4 7z\"/><path d=\"M5 20h14\"/>", "rf": "<rect x=3 y=8 width=18 height=4 rx=1 /><path d=\"M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5\"/>", "ad": "<rect x=2 y=7 width=20 height=15 rx=2 /><path d=\"m17 2-5 5-5-5\"/>", "bd": "<circle cx=12 cy=8 r=6 /><path d=\"M15.48 12.89 17 22l-5-3-5 3 1.52-9.11\"/>", "sk": "<path d=\"M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H16c3.3 0 6-2.7 6-6 0-4.9-4.5-9-10-9z\"/><circle cx=7.5 cy=11 r=.6 /><circle cx=10 cy=7 r=.6 /><circle cx=15 cy=7 r=.6 />", "ev": "<rect x=3 y=4 width=18 height=18 rx=2 /><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "tn": "<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0z\"/>", "pr": "<path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z\"/>", "ac": "<path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/>", "er": "<path d=\"M12 8v4M12 16h.01\"/><circle cx=12 cy=12 r=10 />", "co": "<rect x=2 y=4 width=20 height=16 rx=2 /><path d=\"m22 7-10 6L2 7\"/>", "cf": "<path d=\"M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6\"/>"};
+const TABS=[['res','Resumen'],['pl','Jugadores'],['gv','Dar recursos'],['fb','Comentarios'],['pg','Pagos'],['wd','Bolsa'],['ps','Pase'],['rf','Referidos'],['ad','Publicidad'],['bd','Insignias'],['co','Correos'],['sk','Skins'],['ev','Eventos'],['tn','Torneo'],['nt','Avisos'],['ac','Anti-trampas'],['er','Errores'],['pr','Lanzamiento'],['cf','Configuración']];
+const ICO={"gv": "<circle cx=8 cy=8 r=6 /><path d=\"M18.09 10.37A6 6 0 1 1 10.34 18\"/><path d=\"M7 6h1v4\"/><path d=\"m16.71 13.88.7.71-2.82 2.82\"/>", "res": "<rect x=3 y=3 width=7 height=9 rx=1 /><rect x=14 y=3 width=7 height=5 rx=1 /><rect x=14 y=12 width=7 height=9 rx=1 /><rect x=3 y=16 width=7 height=5 rx=1 />", "pl": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=9 cy=7 r=4 /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/>", "fb": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>", "nt": "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>", "pg": "<rect x=2 y=5 width=20 height=14 rx=2 /><path d=\"M2 10h20\"/>", "wd": "<path d=\"M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2 3 7h18z\"/>", "ps": "<path d=\"m2 4 3 12h14l3-12-6 7-4-7-4 7z\"/><path d=\"M5 20h14\"/>", "rf": "<rect x=3 y=8 width=18 height=4 rx=1 /><path d=\"M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5\"/>", "ad": "<rect x=2 y=7 width=20 height=15 rx=2 /><path d=\"m17 2-5 5-5-5\"/>", "bd": "<circle cx=12 cy=8 r=6 /><path d=\"M15.48 12.89 17 22l-5-3-5 3 1.52-9.11\"/>", "sk": "<path d=\"M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H16c3.3 0 6-2.7 6-6 0-4.9-4.5-9-10-9z\"/><circle cx=7.5 cy=11 r=.6 /><circle cx=10 cy=7 r=.6 /><circle cx=15 cy=7 r=.6 />", "ev": "<rect x=3 y=4 width=18 height=18 rx=2 /><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "tn": "<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0z\"/>", "pr": "<path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z\"/>", "ac": "<path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/>", "er": "<path d=\"M12 8v4M12 16h.01\"/><circle cx=12 cy=12 r=10 />", "co": "<rect x=2 y=4 width=20 height=16 rx=2 /><path d=\"m22 7-10 6L2 7\"/>", "cf": "<path d=\"M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6\"/>"};
 const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden=true>${ICO[k]||''}</svg>`;
 let TAB='res',ST=null,B=[],PLs=[],sel=null,FBL=[],FBS='nuevo',DET=null,CFG={};
 function toast(t,k){const e=$('toast');e.textContent=t;e.className='toast '+(k||'');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hide'),k=='e'?5000:2200)}
@@ -233,7 +246,7 @@ const online=t=>t&&Date.now()-Date.parse(t)<120000;
 const fmtCode=c=>c.replace(/(.{4})(.{4})(.{4})/,'$1-$2-$3');
 function msg(id,t,k){const e=$(id);if(!e)return;e.textContent=t||'';e.className='msg '+(k||'')}
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
-const TGRP=[['Principal',['res','pl','fb']],['Economía',['pg','wd','ps','rf','ad']],['Contenido',['bd','co','sk','ev','tn','nt']],['Seguridad',['ac','er']],['Sistema',['pr','cf']]];
+const TGRP=[['Principal',['res','pl','gv','fb']],['Economía',['pg','wd','ps','rf','ad']],['Contenido',['bd','co','sk','ev','tn','nt']],['Seguridad',['ac','er']],['Sistema',['pr','cf']]];
 const LD='<div class="pn ld">Cargando datos…</div>';
 function navBadge(k){if(!ST)return[0,''];if(k=='co')return[ST.mail_n||0,''];return k=='fb'?[ST.fb_new,'']:k=='ac'?[ST.cheats24,'r']:k=='er'?[ST.err24,'r']:[0,'']}
 function drawNav(){const nm=Object.fromEntries(TABS);
@@ -242,7 +255,7 @@ function go(t){if(!TABS.some(x=>x[0]==t))t='res';TAB=t;try{history.replaceState(
  const nm=Object.fromEntries(TABS);drawNav();
  $('ttl').textContent=nm[t];$('ttlg').textContent=(TGRP.find(g=>g[1].includes(t))||['General'])[0];document.title=nm[t]+' · Base Rush Admin';
  document.body.classList.remove('mo');window.scrollTo(0,0);$('sheet').classList.add('hide');
- const fn=({res:vRes,pl:vPl,fb:vFb,bd:vBd,ac:vAc,er:vEr,cf:vCf,pg:vPg,nt:vNt,ev:vEv,ps:vPs,rf:vRf,ad:vAd,wd:vWd,sk:vSk,pr:vPr,tn:vTn,co:vCo})[t];Promise.resolve().then(fn).catch(e=>{$('view').innerHTML='<div class=pn><div class=empty><b>No se pudieron cargar los datos</b>'+esc(errT(e))+'<br><br><button data-a=retry>Reintentar</button></div></div>'})}
+ const fn=({res:vRes,pl:vPl,gv:vGv,fb:vFb,bd:vBd,ac:vAc,er:vEr,cf:vCf,pg:vPg,nt:vNt,ev:vEv,ps:vPs,rf:vRf,ad:vAd,wd:vWd,sk:vSk,pr:vPr,tn:vTn,co:vCo})[t];Promise.resolve().then(fn).catch(e=>{$('view').innerHTML='<div class=pn><div class=empty><b>No se pudieron cargar los datos</b>'+esc(errT(e))+'<br><br><button data-a=retry>Reintentar</button></div></div>'})}
 /* ---- diálogos de confirmación ---- */
 function dlg(o){return new Promise(res=>{const el=$('dlg');el.classList.remove('hide');
  el.innerHTML=`<div role=dialog aria-modal=true aria-labelledby=dlt><h2 id=dlt>${esc(o.t)}</h2><p>${esc(o.p||'')}</p>${o.word?`<input id=dlw class=grow style="width:100%;margin-bottom:14px" placeholder="Escribe ${esc(o.word)}" autocomplete=off>`:''}<div class=row><button class=g id=dln>${esc(o.no||'Cancelar')}</button><button class="${o.bad?'d':''}" id=dly ${o.word?'disabled':''}>${esc(o.yes||'Confirmar')}</button></div></div>`;
@@ -312,10 +325,7 @@ function drawDet(){const d=DET,m=d.mod||{},sh=new Set(d.shown||[]);const own=PLs
  $('sheet').classList.remove('hide');$('sheet').innerHTML=`<div><div class=dh><span class=av>${esc((d.name||'?').slice(0,1).toUpperCase())}</span><div class=grow><h2>${esc(d.name)}</h2><span class=muted>${esc(d.pid)}</span></div><button class="g s" data-a=cp data-v="${esc(d.pid)}">Copiar ID</button><button class="g ib" data-a=closeSheet aria-label="Cerrar">✕</button></div>
  ${m.banned?'<span class="tag r">Jugador baneado</span>':''}
  <div class=kv><div><small>Nivel / XP</small>${d.lvl} · ${d.xp}</div><div><small>Trofeos</small>${d.trophies}</div><div><small>Runas</small>${d.gems}</div><div><small>Victorias</small>${d.wins}</div><div><small>Oro / Elixir</small>${d.gold} / ${d.elixir}</div><div><small>Ayuntamiento</small>${d.metrics.hall}</div><div><small>Escudo</small>${d.shield_until&&Date.parse(d.shield_until)>Date.now()?fT(d.shield_until):'—'}</div><div><small>Última vez</small>${fT(d.last_seen)}</div><div><small>Creado</small>${fT(d.created_at)}</div><div><small>Tropas entrenadas</small>${d.metrics.train}</div></div>
- <h3>Runas</h3><div class=row><input id=ng type=number placeholder="cantidad" style="width:110px"><button class=o data-a=gp>Dar</button><button class=w data-a=gm>Quitar</button><button class=g data-a=gs>Fijar</button></div>
- <h3>Recursos y progreso</h3><div class=row><input id=nor type=number placeholder="oro" style="width:100px"><input id=nel type=number placeholder="elixir" style="width:100px"><button class=o data-a=rp>Dar recursos</button><button class=w data-a=rm>Quitar recursos</button></div>
- <div class=row style="margin-top:6px"><input id=nxp type=number placeholder="XP total" style="width:110px"><button class=g data-a=xp>Fijar XP</button><input id=ntr type=number placeholder="trofeos" style="width:100px"><button class=g data-a=tr>Fijar trofeos</button></div>
- <div class=row style="margin-top:6px"><input id=nsh type=number placeholder="escudo (min)" style="width:120px"><button class=g data-a=sh>Dar escudo (0 = quitar)</button><input id=nwi type=number placeholder="victorias" style="width:100px"><button class=g data-a=wp>+ wins</button><button class=g data-a=wm>− wins</button></div>
+ <h3>Recursos y progreso</h3><div class=row><button class=o data-a=gvopen>Dar o quitar recursos</button><span class=muted>Oro, elixir, runas, XP, trofeos, victorias y escudo.</span></div>
  <h3>Moderación</h3><textarea id=nwm placeholder="Mensaje de advertencia para el jugador"></textarea><div class=row><button class=w data-a=warn>Enviar advertencia</button>${m.banned?'<button class=o data-a=unban>Desbanear</button>':'<button class=d data-a=ban>Banear jugador</button>'}<button class=d data-a=reset>Reiniciar aldea</button></div>
  <h3>Insignias</h3><div>${(d.shown||[]).length?'<small class=muted>Visibles: '+(d.shown||[]).map(esc).join(', ')+'</small><br>':''}${B.filter(b=>own?(own.badges||[]).includes(b.id):false).map(b=>`<span class=chip>${badgeHTML(b,28)}<small>${esc(b.name)}</small><button data-rv="${esc(b.id)}" title=Quitar>×</button></span>`).join('')||'<span class=muted>Sin insignias</span>'}</div>
  <div class=row style="margin-top:6px"><select id=gb class=grow>${B.map(b=>`<option value="${esc(b.id)}">${esc(b.name)} (${RN[b.rarity]})</option>`).join('')}</select><button data-a=grant>+ Otorgar</button></div>
@@ -339,6 +349,78 @@ async function detAct(a){const d=DET,v=i=>parseInt($(i).value)||0;const refresh=
  else if(a=='grant'){await rpc('admin_badge_grant',{p_player:d.id,p_badge:$('gb').value});const x=PLs.find(p=>p.id==d.id);if(x&&!x.badges.includes($('gb').value))x.badges.push($('gb').value)}
  else if(a=='dl'){const s=await rpc('admin_player_save',{p_id:d.id});const bl=new Blob([JSON.stringify(s)],{type:'application/json'}),u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download=d.name+'_partida_'+new Date().toISOString().slice(0,10)+'.json';l.click();return}
  toast('Hecho ✔','o');await refresh()}catch(e){}}
+
+/* ===== Dar recursos ===== */
+let GV={p:null,hist:[],pre:null,q:''},gvT=0;
+const gvN=n=>Number(n||0).toLocaleString('es'),gvK=n=>n>=1e6?(n/1e6)+' M':n>=1e3?(n/1e3)+' K':String(n);
+const GVR=[
+ {k:'gold',t:'Oro',c:'#f2c14e',cur:d=>d.gold,ch:[1e3,1e4,1e5,1e6]},
+ {k:'elixir',t:'Elixir',c:'#c46bff',cur:d=>d.elixir,ch:[1e3,1e4,1e5,1e6]},
+ {k:'gems',t:'Runas',c:'#34c47c',cur:d=>d.gems,ch:[10,50,100,500]},
+ {k:'xp',t:'Experiencia',c:'#38bdf8',cur:d=>d.xp,ch:[100,1e3,1e4,5e4],sub:d=>'Nivel '+d.lvl},
+ {k:'trophies',t:'Trofeos',c:'#f2a93b',cur:d=>d.trophies,ch:[10,50,100,500]},
+ {k:'wins',t:'Victorias',c:'#86a9ff',cur:d=>d.wins,ch:[1,5,10,50]}];
+const GVS={k:'shield',t:'Escudo',c:'#5b8def',ch:[[60,'1 h'],[1440,'1 día'],[4320,'3 días'],[10080,'7 días']]};
+async function vGv(){const v=$('view');v.innerHTML=LD;
+ if(GV.pre){const id=GV.pre;GV.pre=null;GV.p=await rpc('admin_player',{p_id:id})}else if(GV.p){try{GV.p=await rpc('admin_player',{p_id:GV.p.id})}catch(e){GV.p=null}}
+ gvDraw();if(!GV.p)gvSearch()}
+function gvKeep(){const o={};document.querySelectorAll('.gvt input').forEach(i=>o[i.id]=i.value);return o}
+function gvDraw(keep){const v=$('view'),d=GV.p;keep=keep||{};
+ const head=`<div class=ph><div><h2>Dar recursos</h2><p class=muted>Elige un jugador y regálale (o quítale) oro, elixir, runas, experiencia, trofeos o victorias. El jugador lo recibe al instante si está conectado.</p></div></div>`;
+ if(!d){v.innerHTML=head+`<div class=pn><h2>¿A quién se lo das?</h2><div class=row><input id=gvq class=grow placeholder="Nombre o #ID del jugador" value="${esc(GV.q)}" autocomplete=off aria-label="Buscar jugador"></div><div class=gvl id=gvr><div class=muted>Cargando…</div></div></div>`+gvHist();
+  $('gvq').oninput=()=>{GV.q=$('gvq').value;clearTimeout(gvT);gvT=setTimeout(gvSearch,250)};$('gvq').onkeydown=e=>{if(e.key=='Enter')gvSearch()};return}
+ const sh=d.shield_until&&Date.parse(d.shield_until)>Date.now()?fT(d.shield_until):'Sin escudo';
+ const tiles=GVR.map(r=>`<div class=gvt style="--c:${r.c}"><h3>${r.t}<small>${r.sub?r.sub(d):''}</small></h3><div class=cur>${gvN(r.cur(d))}</div>
+  <input id=gv_${r.k} type=number min=0 inputmode=numeric placeholder="Cantidad" value="${esc(keep['gv_'+r.k]||'')}">
+  <div class=ch>${r.ch.map(n=>`<button class=g data-gv=chip data-k=${r.k} data-n=${n}>+${gvK(n)}</button>`).join('')}<button class=g data-gv=clr data-k=${r.k} title="Limpiar">Borrar</button></div>
+  <div class=ac><button class=o data-gv=act data-k=${r.k} data-m=add>Dar</button><button class=w data-gv=act data-k=${r.k} data-m=sub>Quitar</button><button class=g data-gv=act data-k=${r.k} data-m=set>Fijar</button></div></div>`).join('');
+ const shT=`<div class=gvt style="--c:${GVS.c}"><h3>Escudo<small>${esc(sh)}</small></h3><div class=cur style="font-size:20px">Protección</div>
+  <input id=gv_shield type=number min=0 inputmode=numeric placeholder="Minutos" value="${esc(keep.gv_shield||'')}">
+  <div class=ch>${GVS.ch.map(([n,l])=>`<button class=g data-gv=chip data-k=shield data-n=${n}>${l}</button>`).join('')}</div>
+  <div class="ac two"><button class=o data-gv=act data-k=shield data-m=add>Dar escudo</button><button class=w data-gv=act data-k=shield data-m=sub>Quitar escudo</button></div></div>`;
+ v.innerHTML=head+`<div class=pn><div class=gvp><span class=av>${esc((d.name||'?').slice(0,1).toUpperCase())}</span><div class=grow><h2 style="margin:0">${esc(d.name)}</h2><span class=muted>${esc(d.pid)} · Nivel ${d.lvl} · Ayuntamiento ${d.metrics.hall} · visto ${fT(d.last_seen)}</span></div><button class="g s" data-gv=copy>Copiar ID</button><button class="g s" data-gv=open>Ver ficha</button><button class=g data-gv=change>Cambiar jugador</button></div></div>
+ <div class=gvb><b>Dar varios a la vez</b><span class=muted grow style="flex:1">Escribe cantidades en las tarjetas y pulsa este botón para darlas todas juntas.</span><button class=o data-gv=all>Dar todo lo escrito</button></div>
+ <div class=gvg>${tiles}${shT}</div>`+gvHist();
+ for(const i of v.querySelectorAll('.gvt input'))i.onkeydown=e=>{if(e.key=='Enter'){const k=i.id.slice(3);gvAct(k,'add')}}}
+function gvHist(){if(!GV.hist.length)return '';return `<div class=pn><h2>Movimientos de esta sesión</h2><div class=gvh>${GV.hist.slice(0,12).map((h,i)=>`<div><span><b>${esc(h.who)}</b> · ${esc(h.txt)} <span class=muted>${h.at}</span></span>${h.undo&&!h.done?`<button class="g s" data-gv=undo data-i=${i}>Deshacer</button>`:h.done?'<span class=muted>Deshecho</span>':''}</div>`).join('')}</div></div>`}
+async function gvSearch(){const box=$('gvr');if(!box)return;try{const L=await rpc('admin_players',{p_q:(GV.q||'').trim(),p_sort:'recent',p_limit:8});
+ box.innerHTML=L.length?L.map(p=>`<button data-gv=pick data-id="${p.id}"><span class=av style="width:30px;height:30px;font-size:13px">${esc((p.name||'?').slice(0,1).toUpperCase())}</span><b>${esc(p.name)}</b><span class=muted>${esc(p.pid)}</span><span class=muted>Nv ${p.lvl} · 🏆 ${p.trophies} · ${gvN(p.gold)} oro · ${gvN(p.gems)} runas</span></button>`).join(''):'<div class=empty><b>Sin resultados</b>Prueba con menos letras o con el #ID.</div>'}catch(e){box.innerHTML=''}}
+/* aplica un cambio (delta) a un recurso; devuelve el delta realmente pedido */
+async function gvDelta(k,delta){const d=GV.p;
+ if(k=='gold'||k=='elixir')await rpc('admin_act',{p_id:d.id,p_act:'res',p_a:k=='gold'?delta:0,p_b:k=='elixir'?delta:0,p_msg:null});
+ else if(k=='gems')await rpc('admin_gems',{p_id:d.id,p_n:delta,p_set:false});
+ else if(k=='wins')await rpc('admin_act',{p_id:d.id,p_act:'wins',p_a:delta,p_b:0,p_msg:null});
+ else if(k=='xp'||k=='trophies'){const R_=GVR.find(r=>r.k==k),cur=Number(R_.cur(GV.p))||0;await rpc('admin_set_player',{p_id:d.id,p_field:k,p_val:Math.max(0,cur+delta)})}
+ else if(k=='shield')await rpc('admin_set_player',{p_id:d.id,p_field:'shield',p_val:Math.max(0,delta)});
+ GV.p=await rpc('admin_player',{p_id:d.id})}
+function gvPlan(k,m,n){const d=GV.p;if(k=='shield')return {delta:m=='sub'?0:n,txt:m=='sub'?'quitó el escudo':'dio escudo de '+(n>=1440?(n/1440)+' d':n>=60?(n/60)+' h':n+' min')};
+ const R_=GVR.find(r=>r.k==k),cur=Number(R_.cur(d))||0;let delta=m=='add'?n:m=='sub'?-Math.min(n,cur):n-cur;
+ const verb=m=='add'?'dio':m=='sub'?'quitó':'fijó en';return {delta,cur,txt:verb+' '+gvN(m=='set'?n:Math.abs(delta))+' de '+R_.t.toLowerCase()}}
+function gvLog(txt,undo){GV.hist.unshift({who:GV.p.name,txt,at:new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}),undo,done:0})}
+async function gvAct(k,m){const inp=$('gv_'+k),n=parseInt(inp&&inp.value)||0;
+ if(k!='shield'&&m!='set'&&n<=0)return toast('Escribe una cantidad mayor que 0','e');if(m=='set'&&inp.value==='')return toast('Escribe el valor a fijar','e');
+ if(k=='shield'&&m=='add'&&n<=0)return toast('Escribe los minutos de escudo','e');
+ const big=(k=='gold'||k=='elixir')?n>=5e6:k=='gems'?n>=1000:k=='trophies'?n>=1000:0;
+ if(big||m=='set'||m=='sub'){const R_=k=='shield'?GVS:GVR.find(r=>r.k==k);if(!await dlg({t:(m=='add'?'Dar':m=='sub'?'Quitar':'Fijar')+' '+(k=='shield'?'escudo':gvN(n)+' de '+R_.t.toLowerCase())+'?',p:'Jugador: '+GV.p.name+(m=='set'?'\nSe reemplaza su valor actual.':''),yes:m=='add'?'Dar':m=='sub'?'Quitar':'Fijar',bad:m!='add'}))return}
+ const keep=gvKeep(),pl=gvPlan(k,m,n);
+ try{await gvDelta(k,k=='shield'?pl.delta:pl.delta);
+  const dl=pl.delta;gvLog(pl.txt,k=='shield'?null:async()=>{await gvDelta(k,-dl)});keep['gv_'+k]='';toast('Hecho ✔','o');gvDraw(keep)}catch(e){}}
+async function gvAll(){const items=[];for(const r of GVR){const n=parseInt(($('gv_'+r.k)||{}).value)||0;if(n>0)items.push([r.k,n,r.t])}const sm=parseInt(($('gv_shield')||{}).value)||0;
+ if(!items.length&&!sm)return toast('Escribe al menos una cantidad','e');
+ if(!await dlg({t:'Dar todo lo escrito?',p:'Jugador: '+GV.p.name+'\n'+items.map(([k,n,t])=>'+'+gvN(n)+' '+t.toLowerCase()).join('\n')+(sm?'\nEscudo de '+sm+' min':''),yes:'Dar todo'}))return;
+ const keep={};
+ try{for(const [k,n] of items){const pl=gvPlan(k,'add',n);await gvDelta(k,pl.delta);const dl=pl.delta;gvLog(pl.txt,async()=>{await gvDelta(k,-dl)})}
+  if(sm){await gvDelta('shield',sm);gvLog('dio escudo de '+sm+' min',null)}toast('Hecho ✔','o');gvDraw(keep)}catch(e){gvDraw(gvKeep())}}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-gv]');if(!b||TAB!='gv')return;const a=b.dataset.gv;
+ if(a=='pick'){GV.p=await rpc('admin_player',{p_id:b.dataset.id});gvDraw()}
+ else if(a=='change'){GV.p=null;GV.q='';gvDraw();gvSearch()}
+ else if(a=='chip'){const i=$('gv_'+b.dataset.k);if(!i)return;const add=Number(b.dataset.n);i.value=b.dataset.k=='shield'?add:(parseInt(i.value)||0)+add}
+ else if(a=='clr'){const i=$('gv_'+b.dataset.k);if(i)i.value=''}
+ else if(a=='act')gvAct(b.dataset.k,b.dataset.m)
+ else if(a=='all')gvAll()
+ else if(a=='copy'){try{await navigator.clipboard.writeText(GV.p.pid);toast('ID copiado','o')}catch(x){toast('No se pudo copiar','e')}}
+ else if(a=='open'){await openPl(GV.p.id)}
+ else if(a=='undo'){const h=GV.hist[+b.dataset.i];if(!h||!h.undo||h.done)return;try{await h.undo();h.done=1;toast('Deshecho ✔','o');gvDraw(gvKeep())}catch(x){}}});
 /* ===== Feedback ===== */
 async function vFb(){$('view').innerHTML=`<div class=pn><div class=row id=fbf>${['nuevo','visto','resuelto','descartado',''].map(s=>`<button class="${FBS==s?'':'g'}" data-fs="${s}">${s||'Todos'}</button>`).join('')}</div></div><div id=fbl></div>`;fbLoad()}
 async function fbLoad(){FBL=await rpc('admin_feedback',{p_status:FBS,p_limit:150});$('fbl').innerHTML=FBL.map(f=>`<div class=it><div class=top><span class=tag>${f.kind=='bug'?'🐞 Error':f.kind=='idea'?'💡 Idea':'💬 Otro'}</span><b data-pl="${f.uid}">${esc(f.name||'?')}</b><span class=muted>${fT(f.created_at)} · ${esc(f.build||'')}</span><span class="tag ${f.status=='nuevo'?'y':f.status=='resuelto'?'g':''}">${f.status}</span></div>
@@ -605,6 +687,7 @@ document.addEventListener('click',async e=>{const t=e.target;
  if(x=='closeSheet'){$('sheet').classList.add('hide');return}
  if(x=='cp'){try{await navigator.clipboard.writeText(a.dataset.v);toast('ID copiado','o')}catch(e){toast('No se pudo copiar. Selecciónalo a mano.','e')}return}
  if(x=='retry'){go(TAB);return}
+ if(x=='gvopen'&&DET){GV.pre=DET.id;$('sheet').classList.add('hide');go('gv');return}
  if(['gp','gm','gs','rp','rm','wp','wm','xp','tr','sh','warn','ban','unban','reset','grant','dl'].includes(x)){detAct(x);return}
  if(x=='refresh'){vRes();return}
  if(x=='maint'){await setCfg('maintenance',CFG.maintenance=='true'?'false':'true');toast('Hecho','o');vRes()}
