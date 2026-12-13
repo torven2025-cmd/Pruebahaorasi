@@ -233,8 +233,8 @@ function badgeHTML(b,s){if(!b)return '';const r=BD_RFX[b.rarity]?b.rarity:'commo
  return `<div class="${cl.join(' ')}" style="${v.join(';')}"><s class=halo></s><i class=ring></i><i class=core>${inner}</i><em></em><u class=a>✦</u><u class=b>✦</u><u class=c>✦</u><u class=d>✦</u>${orn}${rib}</div>`}
 
 const RN={common:'Común',rare:'Rara',epic:'Épica',legendary:'Legendaria',mythic:'Mítica'};
-const TABS=[['res','Resumen'],['pl','Jugadores'],['gv','Dar recursos'],['fb','Comentarios'],['pg','Pagos'],['wd','Bolsa'],['ps','Pase'],['rf','Referidos'],['ad','Publicidad'],['bd','Insignias'],['co','Correos'],['sk','Skins'],['ev','Eventos'],['tn','Torneo'],['nt','Avisos'],['ac','Anti-trampas'],['er','Errores'],['pr','Lanzamiento'],['cf','Configuración']];
-const ICO={"gv": "<circle cx=8 cy=8 r=6 /><path d=\"M18.09 10.37A6 6 0 1 1 10.34 18\"/><path d=\"M7 6h1v4\"/><path d=\"m16.71 13.88.7.71-2.82 2.82\"/>", "res": "<rect x=3 y=3 width=7 height=9 rx=1 /><rect x=14 y=3 width=7 height=5 rx=1 /><rect x=14 y=12 width=7 height=9 rx=1 /><rect x=3 y=16 width=7 height=5 rx=1 />", "pl": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=9 cy=7 r=4 /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/>", "fb": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>", "nt": "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>", "pg": "<rect x=2 y=5 width=20 height=14 rx=2 /><path d=\"M2 10h20\"/>", "wd": "<path d=\"M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2 3 7h18z\"/>", "ps": "<path d=\"m2 4 3 12h14l3-12-6 7-4-7-4 7z\"/><path d=\"M5 20h14\"/>", "rf": "<rect x=3 y=8 width=18 height=4 rx=1 /><path d=\"M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5\"/>", "ad": "<rect x=2 y=7 width=20 height=15 rx=2 /><path d=\"m17 2-5 5-5-5\"/>", "bd": "<circle cx=12 cy=8 r=6 /><path d=\"M15.48 12.89 17 22l-5-3-5 3 1.52-9.11\"/>", "sk": "<path d=\"M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H16c3.3 0 6-2.7 6-6 0-4.9-4.5-9-10-9z\"/><circle cx=7.5 cy=11 r=.6 /><circle cx=10 cy=7 r=.6 /><circle cx=15 cy=7 r=.6 />", "ev": "<rect x=3 y=4 width=18 height=18 rx=2 /><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "tn": "<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0z\"/>", "pr": "<path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z\"/>", "ac": "<path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/>", "er": "<path d=\"M12 8v4M12 16h.01\"/><circle cx=12 cy=12 r=10 />", "co": "<rect x=2 y=4 width=20 height=16 rx=2 /><path d=\"m22 7-10 6L2 7\"/>", "cf": "<path d=\"M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6\"/>"};
+const TABS=[['res','Resumen'],['pl','Jugadores'],['gv','Dar recursos'],['fb','Comentarios'],['pg','Pagos'],['wd','Bolsa'],['ps','Pase'],['rf','Referidos'],['ad','Publicidad'],['bd','Insignias'],['co','Correos'],['sk','Skins'],['ev','Eventos'],['tn','Torneo'],['nt','Avisos'],['tp','Publicar'],['ac','Anti-trampas'],['er','Errores'],['pr','Lanzamiento'],['cf','Configuración']];
+const ICO={"gv": "<circle cx=8 cy=8 r=6 /><path d=\"M18.09 10.37A6 6 0 1 1 10.34 18\"/><path d=\"M7 6h1v4\"/><path d=\"m16.71 13.88.7.71-2.82 2.82\"/>", "res": "<rect x=3 y=3 width=7 height=9 rx=1 /><rect x=14 y=3 width=7 height=5 rx=1 /><rect x=14 y=12 width=7 height=9 rx=1 /><rect x=3 y=16 width=7 height=5 rx=1 />", "pl": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=9 cy=7 r=4 /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/>", "fb": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>", "tp": "<path d=\"m22 2-7 20-4-9-9-4z\"/><path d=\"M22 2 11 13\"/>", "nt": "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>", "pg": "<rect x=2 y=5 width=20 height=14 rx=2 /><path d=\"M2 10h20\"/>", "wd": "<path d=\"M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2 3 7h18z\"/>", "ps": "<path d=\"m2 4 3 12h14l3-12-6 7-4-7-4 7z\"/><path d=\"M5 20h14\"/>", "rf": "<rect x=3 y=8 width=18 height=4 rx=1 /><path d=\"M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5\"/>", "ad": "<rect x=2 y=7 width=20 height=15 rx=2 /><path d=\"m17 2-5 5-5-5\"/>", "bd": "<circle cx=12 cy=8 r=6 /><path d=\"M15.48 12.89 17 22l-5-3-5 3 1.52-9.11\"/>", "sk": "<path d=\"M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H16c3.3 0 6-2.7 6-6 0-4.9-4.5-9-10-9z\"/><circle cx=7.5 cy=11 r=.6 /><circle cx=10 cy=7 r=.6 /><circle cx=15 cy=7 r=.6 />", "ev": "<rect x=3 y=4 width=18 height=18 rx=2 /><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "tn": "<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0z\"/>", "pr": "<path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z\"/>", "ac": "<path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/>", "er": "<path d=\"M12 8v4M12 16h.01\"/><circle cx=12 cy=12 r=10 />", "co": "<rect x=2 y=4 width=20 height=16 rx=2 /><path d=\"m22 7-10 6L2 7\"/>", "cf": "<path d=\"M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6\"/>"};
 const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden=true>${ICO[k]||''}</svg>`;
 let TAB='res',ST=null,B=[],PLs=[],sel=null,FBL=[],FBS='nuevo',DET=null,CFG={};
 function toast(t,k){const e=$('toast');e.textContent=t;e.className='toast '+(k||'');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hide'),k=='e'?5000:2200)}
@@ -246,7 +246,7 @@ const online=t=>t&&Date.now()-Date.parse(t)<120000;
 const fmtCode=c=>c.replace(/(.{4})(.{4})(.{4})/,'$1-$2-$3');
 function msg(id,t,k){const e=$(id);if(!e)return;e.textContent=t||'';e.className='msg '+(k||'')}
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
-const TGRP=[['Principal',['res','pl','gv','fb']],['Economía',['pg','wd','ps','rf','ad']],['Contenido',['bd','co','sk','ev','tn','nt']],['Seguridad',['ac','er']],['Sistema',['pr','cf']]];
+const TGRP=[['Principal',['res','pl','gv','fb']],['Economía',['pg','wd','ps','rf','ad']],['Contenido',['bd','co','sk','ev','tn','nt','tp']],['Seguridad',['ac','er']],['Sistema',['pr','cf']]];
 const LD='<div class="pn ld">Cargando datos…</div>';
 function navBadge(k){if(!ST)return[0,''];if(k=='co')return[ST.mail_n||0,''];return k=='fb'?[ST.fb_new,'']:k=='ac'?[ST.cheats24,'r']:k=='er'?[ST.err24,'r']:[0,'']}
 function drawNav(){const nm=Object.fromEntries(TABS);
@@ -255,7 +255,7 @@ function go(t){if(!TABS.some(x=>x[0]==t))t='res';TAB=t;try{history.replaceState(
  const nm=Object.fromEntries(TABS);drawNav();
  $('ttl').textContent=nm[t];$('ttlg').textContent=(TGRP.find(g=>g[1].includes(t))||['General'])[0];document.title=nm[t]+' · Base Rush Admin';
  document.body.classList.remove('mo');window.scrollTo(0,0);$('sheet').classList.add('hide');
- const fn=({res:vRes,pl:vPl,gv:vGv,fb:vFb,bd:vBd,ac:vAc,er:vEr,cf:vCf,pg:vPg,nt:vNt,ev:vEv,ps:vPs,rf:vRf,ad:vAd,wd:vWd,sk:vSk,pr:vPr,tn:vTn,co:vCo})[t];Promise.resolve().then(fn).catch(e=>{$('view').innerHTML='<div class=pn><div class=empty><b>No se pudieron cargar los datos</b>'+esc(errT(e))+'<br><br><button data-a=retry>Reintentar</button></div></div>'})}
+ const fn=({res:vRes,pl:vPl,gv:vGv,fb:vFb,bd:vBd,ac:vAc,er:vEr,cf:vCf,pg:vPg,nt:vNt,tp:vTp,ev:vEv,ps:vPs,rf:vRf,ad:vAd,wd:vWd,sk:vSk,pr:vPr,tn:vTn,co:vCo})[t];Promise.resolve().then(fn).catch(e=>{$('view').innerHTML='<div class=pn><div class=empty><b>No se pudieron cargar los datos</b>'+esc(errT(e))+'<br><br><button data-a=retry>Reintentar</button></div></div>'})}
 /* ---- diálogos de confirmación ---- */
 function dlg(o){return new Promise(res=>{const el=$('dlg');el.classList.remove('hide');
  el.innerHTML=`<div role=dialog aria-modal=true aria-labelledby=dlt><h2 id=dlt>${esc(o.t)}</h2><p>${esc(o.p||'')}</p>${o.word?`<input id=dlw class=grow style="width:100%;margin-bottom:14px" placeholder="Escribe ${esc(o.word)}" autocomplete=off>`:''}<div class=row><button class=g id=dln>${esc(o.no||'Cancelar')}</button><button class="${o.bad?'d':''}" id=dly ${o.word?'disabled':''}>${esc(o.yes||'Confirmar')}</button></div></div>`;
@@ -663,6 +663,138 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-nt]'
  else if(a=='one'){if(txt().length<2)return msg('ntm','Escribe un mensaje','e');const n=await rpc('admin_notify_send',{p_text:txt(),p_player:b.dataset.id,p_btn:btn(),p_i18n:tri()});msg('ntm',n?'En cola ✓':'Ese jugador no tiene Telegram vinculado.',n?'o':'e')}
  }catch(err){}});
 async function vNtStats(){try{NTS=await rpc('admin_notify_stats')}catch(e){}}
+
+/* ===== Publicar en Telegram (compositor premium) ===== */
+const TP_TPL={
+ changelog:{n:'📋 Changelog / actualización',t:`🚀 <b>Base Rush · Actualización</b>
+
+<blockquote><b>✨ Novedades</b>
+• Nuevo tutorial con guía interactiva
+• Arquera Cazadora disponible en la tienda
+• Jugadores conectados en tiempo real</blockquote>
+
+<blockquote><b>🛠 Mejoras</b>
+• Sonidos más claros y balanceados
+• Panel de recursos más rápido</blockquote>
+
+<b>⚔️ ¡Entra y pruébalo, Jefe!</b>
+<i>Gracias por jugar Base Rush.</i>`,b:[['🎮 Jugar ahora','https://t.me/baserush_bot']]},
+ evento:{n:'🏆 Evento / torneo',t:`🏆 <b>¡Torneo semanal de Base Rush!</b>
+
+<blockquote>⏰ <b>Cuándo:</b> este sábado, 8:00 PM
+🎁 <b>Premio:</b> 1000 💎 runas al campeón
+⚔️ <b>Cómo:</b> gana ataques y sube en el ranking</blockquote>
+
+🔥 <i>Los 10 mejores se llevan recompensa.</i>`,b:[['🏆 Ver torneo','https://t.me/baserush_bot']]},
+ mant:{n:'🛠 Mantenimiento',t:`🛠 <b>Mantenimiento programado</b>
+
+<blockquote>El juego estará en pausa unos minutos para instalar mejoras.
+Tu aldea y tus recursos están a salvo. 🛡</blockquote>
+
+Gracias por la paciencia, Jefe.`,b:[]},
+ codigo:{n:'🎁 Código de regalo',t:`🎁 <b>¡Código de regalo!</b>
+
+Canjéalo dentro del juego y recibe tu recompensa:
+
+<pre><code>BASERUSH</code></pre>
+
+⏳ <i>Disponible por tiempo limitado.</i>`,b:[['🎮 Canjear ahora','https://t.me/baserush_bot']]},
+ simple:{n:'📣 Anuncio simple',t:`📣 <b>Título del anuncio</b>
+
+Escribe aquí el mensaje para la comunidad.`,b:[]}
+};
+const TP_EMO=['🔥','⚔️','🎁','🛠','✨','🚀','🏆','💎','🛡','⏰','🎮','👑','🔔','❤️','💥','🎉'];
+let TPS={ch:(()=>{try{return localStorage.getItem('tpch')}catch(e){return null}})()||'-1003953116486'};
+function tpHtml(t){ // vista previa segura del subconjunto de HTML de Telegram
+ let s=String(t).replace(/&(?!(amp|lt|gt|quot);)/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ s=s.replace(/&lt;(\/?)(b|strong|i|em|u|ins|s|strike|del|code|pre)&gt;/gi,(m,c,tg)=>'<'+c+tg.toLowerCase()+'>');
+ s=s.replace(/&lt;(\/?)tg-spoiler&gt;/gi,(m,c)=>c?'</span>':'<span class=sp onclick="this.classList.toggle(\'on\')">');
+ s=s.replace(/&lt;span class=&quot;tg-spoiler&quot;&gt;/gi,'<span class=sp onclick="this.classList.toggle(\'on\')">').replace(/&lt;\/span&gt;/gi,'</span>');
+ s=s.replace(/&lt;blockquote( expandable)?&gt;/gi,'<blockquote>').replace(/&lt;\/blockquote&gt;/gi,'</blockquote>');
+ s=s.replace(/&lt;a href=&quot;(https?:\/\/[^"&\s]+)&quot;&gt;/gi,'<a href="$1" target=_blank rel=noopener>').replace(/&lt;\/a&gt;/gi,'</a>');
+ return s.replace(/\n/g,'<br>').replace(/<\/blockquote><br>/g,'</blockquote>').replace(/<br><blockquote>/g,'<blockquote>').replace(/<\/pre><br>/g,'</pre>');
+}
+function vTp(){const v=$('view');
+ v.innerHTML=`<style>
+ .tpw{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}@media(max-width:1000px){.tpw{grid-template-columns:1fr}}
+ .tpk{position:sticky;top:12px}
+ .tpb{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.tpb button{min-width:38px;padding:6px 10px}
+ .tpe button{padding:3px 6px;font-size:18px;background:transparent;border:1px solid var(--bd);border-radius:8px}
+ .tph{background:#0e1621;border-radius:14px;padding:14px;border:1px solid var(--bd2)}
+ .tph .hd{color:#8e9ab0;font-size:12px;margin-bottom:8px;text-align:center}
+ .tgm{background:#182533;color:#fff;border-radius:14px 14px 14px 4px;overflow:hidden;max-width:330px;font:15px/1.38 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+ .tgm .md{display:block;width:100%;max-height:300px;object-fit:cover;background:#0b121b}
+ .tgm .tx{padding:8px 12px 10px;word-break:break-word}.tgm .tx a{color:#6ab3f3}
+ .tgm blockquote{margin:4px 0;padding:3px 8px;border-left:3px solid #6ab3f3;background:#6ab3f31a;border-radius:0 6px 6px 0}
+ .tgm pre{margin:4px 0;background:#0e1621;border:0;padding:8px 10px;max-height:none;position:relative;font-size:13px;color:#e8ecf4}
+ .tgm pre:after{content:"Copiar código";position:absolute;right:8px;top:4px;font-size:11px;color:#6ab3f3}
+ .tgm code{font-family:ui-monospace,Menlo,monospace}.tgm .sp{background:#7a8aa0;color:transparent;border-radius:4px;cursor:pointer}.tgm .sp.on{background:none;color:inherit}
+ .tgm .tm{text-align:right;color:#7e93a8;font-size:11px;padding:0 10px 6px}
+ .tgk{display:flex;gap:3px;margin-top:3px;max-width:330px}.tgk span{flex:1;text-align:center;background:#2b5278cc;color:#fff;border-radius:8px;padding:7px 4px;font:600 14px system-ui}
+ #tpt{width:100%;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+ </style>
+ <div class=pn><h2>Publicar en Telegram</h2><p class=muted>Crea mensajes con formato, imagen o GIF y botones, y publícalos en tu canal desde el bot. Ves la vista previa en vivo a la derecha.</p>
+ <div class=row><div class=grow><label>ID del canal o grupo</label><input id=tpc value="${esc(TPS.ch)}" style="width:100%"></div><button class=g data-tp=check style="align-self:flex-end">Verificar canal</button></div><div class=msg id=tpcm></div></div>
+ <div class=tpw><div>
+  <div class=pn><h2>Mensaje</h2>
+   <label>Plantilla</label><select id=tptpl><option value="">— elige una plantilla —</option>${Object.entries(TP_TPL).map(([k,x])=>`<option value=${k}>${x.n}</option>`).join('')}</select>
+   <div class=tpb><button class=g data-tpf="b" title=Negrita><b>B</b></button><button class=g data-tpf="i"><i>I</i></button><button class=g data-tpf="u"><u>U</u></button><button class=g data-tpf="s"><s>S</s></button><button class=g data-tpf="tg-spoiler">Spoiler</button><button class=g data-tpf="blockquote">❝ Cita</button><button class=g data-tpf="blockquote expandable">❝ Cita larga</button><button class=g data-tpf="pre"><code>&lt;/&gt; Código</code></button><button class=g data-tpf="a">🔗 Enlace</button></div>
+   <div class="tpb tpe">${TP_EMO.map(e=>`<button type=button data-tpe="${e}">${e}</button>`).join('')}</div>
+   <textarea id=tpt rows=14 placeholder="Escribe tu mensaje…"></textarea>
+   <div class=row style="justify-content:space-between"><small class=muted id=tpn></small><small class=muted>Si escribes &lt; &gt; &amp; como texto, usa &amp;lt; &amp;gt; &amp;amp;</small></div></div>
+  <div class=pn><h2>Imagen, GIF o video</h2><div class=row>
+   <select id=tpmt><option value="">Sin multimedia</option><option value=photo>Imagen</option><option value=animation>GIF / animación</option><option value=video>Video</option></select>
+   <input id=tpmu class=grow placeholder="https://… (enlace directo .jpg .png .gif .mp4)"></div>
+   <label><input type=checkbox id=tpsp> Ocultar con efecto de spoiler hasta tocar</label>
+   <label><input type=checkbox id=tpab> Mostrar el texto encima de la imagen</label>
+   <p class=muted>Con multimedia el texto admite hasta 1024 caracteres. El enlace debe ser público y directo al archivo (https).</p></div>
+  <div class=pn><h2>Botones</h2><p class=muted>Hasta 3 botones con enlace, debajo del mensaje.</p>
+   ${[0,1,2].map(i=>`<div class=row style="margin-bottom:6px"><input id=tpbt${i} placeholder="Texto del botón ${i+1}" maxlength=40 style="width:170px"><input id=tpbu${i} class=grow placeholder="https://…"></div>`).join('')}
+   <label><input type=checkbox id=tprow> Todos los botones en una sola fila</label>
+   <div class=row><button class="g s" data-tp=bot>＋ Botón «Jugar» (@baserush_bot)</button></div></div>
+  <div class=pn><h2>Enviar</h2>
+   <label><input type=checkbox id=tpsi> Enviar en silencio (sin notificación)</label>
+   <label><input type=checkbox id=tppin> Fijar el mensaje en el canal</label>
+   <label><input type=checkbox id=tppv> Mostrar vista previa de enlaces (si no hay multimedia)</label>
+   <div class=row style="margin-top:10px"><button class=g data-tp=me>📩 Probar en mi Telegram</button><button data-tp=pub>📣 Publicar en el canal</button></div><div class=msg id=tpm></div></div>
+ </div>
+ <div class=tpk><div class=tph><div class=hd>Vista previa · así se verá en Telegram</div><div id=tpv></div></div></div></div>`;
+ try{const d=JSON.parse(localStorage.getItem('tpdraft')||'null');if(d){$('tpt').value=d.t||'';$('tpmt').value=d.mt||'';$('tpmu').value=d.mu||''}}catch(e){}
+ tpPrev()}
+function tpData(){const rows=[];const bs=[0,1,2].map(i=>({text:($('tpbt'+i).value||'').trim(),url:($('tpbu'+i).value||'').trim()})).filter(x=>x.text&&x.url);
+ if($('tprow').checked&&bs.length)rows.push(bs);else bs.forEach(x=>rows.push([x]));
+ const mt=$('tpmt').value,mu=($('tpmu').value||'').trim();
+ return{text:$('tpt').value,media:mt&&mu?{type:mt,url:mu,spoiler:$('tpsp').checked}:null,buttons:rows,above:$('tpab').checked,silent:$('tpsi').checked,pin:$('tppin').checked,preview:$('tppv').checked}}
+function tpPrev(){if(!$('tpv'))return;const d=tpData(),lim=d.media?1024:4096,n=d.text.length;
+ $('tpn').textContent=n+' / '+lim+' caracteres';$('tpn').style.color=n>lim?'var(--er)':'';
+ try{localStorage.setItem('tpdraft',JSON.stringify({t:d.text,mt:$('tpmt').value,mu:$('tpmu').value}))}catch(e){}
+ let md='';if(d.media){md=d.media.type=='video'||/\.(mp4|webm)(\?|$)/i.test(d.media.url)?`<video class=md src="${esc(d.media.url)}" muted loop autoplay playsinline></video>`:`<img class=md src="${esc(d.media.url)}" alt="" onerror="this.style.display='none'">`}
+ const tx=d.text.trim()?`<div class=tx>${tpHtml(d.text)}</div>`:'';
+ const now=new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
+ $('tpv').innerHTML=`<div class=tgm>${d.media&&d.above?tx+md:md+tx}<div class=tm>${now}</div></div>`+(d.buttons.length?d.buttons.map(r=>`<div class=tgk>${r.map(x=>`<span>${esc(x.text)}</span>`).join('')}</div>`).join(''):'')}
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('.tpw'))tpPrev()});
+document.addEventListener('change',e=>{if(e.target.id=='tptpl'){const x=TP_TPL[e.target.value];if(!x)return;if($('tpt').value.trim()&&!confirm('¿Reemplazar el texto actual por la plantilla?')){e.target.value='';return}$('tpt').value=x.t;[0,1,2].forEach(i=>{const b=x.b[i];$('tpbt'+i).value=b?b[0]:'';$('tpbu'+i).value=b?b[1]:''});tpPrev()}else if(e.target.closest&&e.target.closest('.tpw'))tpPrev()});
+document.addEventListener('click',async e=>{
+ const em=e.target.closest('[data-tpe]');if(em){const t=$('tpt'),a=t.selectionStart;t.setRangeText(em.dataset.tpe,a,t.selectionEnd,'end');t.focus();tpPrev();return}
+ const f=e.target.closest('[data-tpf]');if(f){const t=$('tpt'),a=t.selectionStart,z=t.selectionEnd,sel=t.value.slice(a,z)||'texto';let tag=f.dataset.tpf,open,close;
+  if(tag=='a'){const u=prompt('Enlace (https://…)','https://');if(!u)return;open='<a href="'+u+'">';close='</a>'}
+  else if(tag=='pre'){open='<pre><code>';close='</code></pre>'}
+  else{open='<'+tag+'>';close='</'+tag.split(' ')[0]+'>'}
+  t.setRangeText(open+sel+close,a,z,'end');t.focus();tpPrev();return}
+ const b=e.target.closest('[data-tp]');if(!b)return;const a=b.dataset.tp;
+ try{
+ if(a=='bot'){const i=[0,1,2].find(i=>!$('tpbt'+i).value);if(i==null)return;$('tpbt'+i).value='🎮 Jugar ahora';$('tpbu'+i).value='https://t.me/baserush_bot';tpPrev();return}
+ const ch=($('tpc').value||'').trim();TPS.ch=ch;try{localStorage.setItem('tpch',ch)}catch(_){}
+ const call=async body=>{const{data,error}=await sb.functions.invoke('tg-post',{body});if(error){let m=error.message;try{const j=await error.context.json();m=j.error||m}catch(_){}throw new Error(m)}return data};
+ if(a=='check'){msg('tpcm','Comprobando…');const r=await call({action:'check',chat_id:ch});
+  if(!r.ok)return msg('tpcm',r.error,'e');
+  msg('tpcm',`${r.title||'Chat'} (${r.type}) · el bot @${r.bot} es ${r.status==='administrator'||r.status==='creator'?'administrador':'«'+r.status+'»'} ${r.can_post?'✓ puede publicar':'✗ no puede publicar: hazlo administrador con permiso de publicar'}`,r.can_post?'o':'e');return}
+ const d=tpData();if(!d.text.trim()&&!d.media)return msg('tpm','Escribe un texto o agrega una imagen','e');
+ if(d.text.length>(d.media?1024:4096))return msg('tpm','El texto es demasiado largo','e');
+ if(a=='me'){msg('tpm','Enviando prueba…');const r=await call({...d,chat_id:'me',pin:false});msg('tpm',r.ok?'Prueba enviada a tu Telegram ✓':r.error,r.ok?'o':'e')}
+ else if(a=='pub'){if(!await cfm('¿Publicar este mensaje en el canal '+ch+'?'))return;msg('tpm','Publicando…');const r=await call({...d,chat_id:ch});
+  msg('tpm',r.ok?'Publicado ✓'+(r.pinned?' y fijado':''):r.error,r.ok?'o':'e');if(r.ok)toast('Publicado en Telegram','o')}
+ }catch(err){msg(a=='check'?'tpcm':'tpm',String(err.message||err),'e')}});
 
 /* ===== Configuración ===== */
 async function vCf(){const st=await rpc('admin_stats');CFG=st.cfg||{};const be=CFG.beta_end?new Date(CFG.beta_end):null,loc=be?new Date(be.getTime()-be.getTimezoneOffset()*6e4).toISOString().slice(0,16):'';
