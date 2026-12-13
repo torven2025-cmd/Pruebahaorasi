@@ -706,6 +706,19 @@ Escribe aquí el mensaje para la comunidad.`,b:[]}
 const TP_EMO=['🔥','⚔️','🎁','🛠','✨','🚀','🏆','💎','🛡','⏰','🎮','👑','🔔','❤️','💥','🎉'];
 const TP_GIF=[['actualizacion','Actualización'],['mantenimiento','Mantenimiento'],['novedades','Novedades'],['evento','Evento'],['regalo','Regalo'],['nueva_tropa','Nueva tropa']];
 const TP_BASE='https://torven2025-cmd.github.io/Pruebasupa/media/';
+
+const TP_BOT={
+ actualizacion:{es:'Hay una nueva actualización de Base Rush. Mira todas las novedades en nuestro canal.',en:'A new Base Rush update is out. See everything new on our channel.',pt:'Há uma nova atualização do Base Rush. Veja todas as novidades no nosso canal.',ru:'Вышло новое обновление Base Rush. Все новости — в нашем канале.'},
+ mantenimiento:{es:'Estamos en mantenimiento unos minutos para instalar mejoras. Tu aldea está a salvo.',en:"We're down for a few minutes to install improvements. Your village is safe.",pt:'Estamos em manutenção por alguns minutos para instalar melhorias. Sua aldeia está segura.',ru:'Несколько минут идут технические работы. Ваша деревня в безопасности.'},
+ novedades:{es:'Mira todo lo nuevo en Base Rush. Lee el resumen completo en nuestro canal.',en:'See everything new in Base Rush. Read the full summary on our channel.',pt:'Veja tudo de novo no Base Rush. Leia o resumo completo no nosso canal.',ru:'Всё новое в Base Rush. Полный список — в нашем канале.'},
+ evento:{es:'¡Empezó un nuevo evento! Participa y gana recompensas. Los detalles están en el canal.',en:'A new event has started! Join and win rewards. Details are on our channel.',pt:'Um novo evento começou! Participe e ganhe recompensas. Detalhes no nosso canal.',ru:'Начался новый ивент! Участвуй и выигрывай награды. Подробности — в канале.'},
+ regalo:{es:'¡Tienes un regalo esperándote en el juego! Mira cómo reclamarlo en el canal.',en:'A gift is waiting for you in the game! See how to claim it on our channel.',pt:'Um presente espera por você no jogo! Veja como resgatar no nosso canal.',ru:'В игре тебя ждёт подарок! Как забрать — в нашем канале.'},
+ nueva_tropa:{es:'¡Llegó una nueva tropa! Entrénala ya y revisa los detalles en el canal.',en:'A new troop has arrived! Train it now and check the details on our channel.',pt:'Chegou uma nova tropa! Treine-a já e veja os detalhes no nosso canal.',ru:'Появился новый воин! Обучи его и читай подробности в канале.'}};
+const TP_BTN={es:'📖 Leer novedades',en:'📖 Read the news',pt:'📖 Ler novidades',ru:'📖 Читать новости'};
+const TP_LN=[['es','Español (obligatorio)'],['en','English'],['pt','Português'],['ru','Русский']];
+let TPB={k:'novedades'};
+function tpBotFill(){const k=TPB.k;TP_LN.forEach(([l])=>{const el=$('tpbx_'+l);if(el)el.value=TP_BOT[k][l]});document.querySelectorAll('[data-bk]').forEach(b=>b.classList.toggle('on',b.dataset.bk===k))}
+
 let TPS={ch:(()=>{try{return localStorage.getItem('tpch')}catch(e){return null}})()||'-1003953116486'};
 function tpHtml(t){ // vista previa segura del subconjunto de HTML de Telegram
  let s=String(t).replace(/&(?!(amp|lt|gt|quot);)/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -750,7 +763,7 @@ function vTp(){const v=$('view');
    <input id=tpmu class=grow placeholder="https://… (enlace directo .jpg .png .gif .mp4)"></div>
    <label><input type=checkbox id=tpsp> Ocultar con efecto de spoiler hasta tocar</label>
    <label><input type=checkbox id=tpab> Mostrar el texto encima de la imagen</label>
-   <p class=muted>Con multimedia el texto admite hasta 1024 caracteres. El enlace debe ser público y directo al archivo (https).</p></div>
+   <p class=muted>Las animaciones de Base Rush se envían como video HD (1024×576) para que no se vean borrosas. Con multimedia el texto admite hasta 1024 caracteres. El enlace debe ser público y directo al archivo (https).</p></div>
   <div class=pn><h2>Botones</h2><p class=muted>Hasta 3 botones con enlace, debajo del mensaje.</p>
    ${[0,1,2].map(i=>`<div class=row style="margin-bottom:6px"><input id=tpbt${i} placeholder="Texto del botón ${i+1}" maxlength=40 style="width:170px"><input id=tpbu${i} class=grow placeholder="https://…"></div>`).join('')}
    <label><input type=checkbox id=tprow> Todos los botones en una sola fila</label>
@@ -760,10 +773,19 @@ function vTp(){const v=$('view');
    <label><input type=checkbox id=tppin> Fijar el mensaje en el canal</label>
    <label><input type=checkbox id=tppv> Mostrar vista previa de enlaces (si no hay multimedia)</label>
    <div class=row style="margin-top:10px"><button class=g data-tp=me>📩 Probar en mi Telegram</button><button data-tp=pub>📣 Publicar en el canal</button></div><div class=msg id=tpm></div></div>
+ <div class=pn><h2>Enviar a los jugadores por el bot</h2>
+  <p class=muted>El bot manda a cada jugador un video animado en su idioma, tu texto y un botón que abre el canal. Los jugadores con idioma distinto al español reciben su traducción.</p>
+  <label>Animación</label><div class=tpg>${TP_GIF.map(([k,n])=>`<button type=button class=gi data-bk="${k}" title="${n}"><img src="${TP_BASE}${k}.gif" alt="${n}" loading=lazy><span>${n}</span></button>`).join('')}</div>
+  <label>Enlace del canal (el botón lo abre)</label><input id=tpbl style="width:100%" placeholder="https://t.me/tu_canal" value="${esc((()=>{try{return localStorage.getItem('tpbl')||'https://t.me/baserushx'}catch(e){return 'https://t.me/baserushx'}})())}">
+  ${TP_LN.map(([l,n])=>`<label>Texto · ${n}</label><textarea id=tpbx_${l} rows=3 maxlength=600 style="width:100%"></textarea><input id=tpbb_${l} maxlength=24 style="width:100%;margin-top:4px" value="${esc(TP_BTN[l])}" aria-label="Botón ${n}">`).join('')}
+  <p class=muted>Se envía en texto simple (sin formato). El botón «Jugar» se agrega solo.</p>
+  <label>Destinatarios</label><select id=tpbd><option value=me>Solo yo (prueba)</option><option value=all>Todos los jugadores con Telegram</option></select>
+  <div class=row style="margin-top:10px"><button data-tp=bsend>📨 Enviar</button></div><div class=msg id=tpbm></div></div>
  </div>
  <div class=tpk><div class=tph><div class=hd>Vista previa · así se verá en Telegram</div><div id=tpv></div></div></div></div>`;
  try{const d=JSON.parse(localStorage.getItem('tpdraft')||'null');if(d){$('tpt').value=d.t||'';$('tpmt').value=d.mt||'';$('tpmu').value=d.mu||''}}catch(e){}
- tpPrev()}
+
+ tpBotFill();tpPrev()}
 function tpData(){const rows=[];const bs=[0,1,2].map(i=>({text:($('tpbt'+i).value||'').trim(),url:($('tpbu'+i).value||'').trim()})).filter(x=>x.text&&x.url);
  if($('tprow').checked&&bs.length)rows.push(bs);else bs.forEach(x=>rows.push([x]));
  const mt=$('tpmt').value,mu=($('tpmu').value||'').trim();
@@ -778,7 +800,9 @@ function tpPrev(){if(!$('tpv'))return;const d=tpData(),lim=d.media?1024:4096,n=d
 document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('.tpw'))tpPrev()});
 document.addEventListener('change',e=>{if(e.target.id=='tptpl'){const x=TP_TPL[e.target.value];if(!x)return;if($('tpt').value.trim()&&!confirm('¿Reemplazar el texto actual por la plantilla?')){e.target.value='';return}$('tpt').value=x.t;[0,1,2].forEach(i=>{const b=x.b[i];$('tpbt'+i).value=b?b[0]:'';$('tpbu'+i).value=b?b[1]:''});tpPrev()}else if(e.target.closest&&e.target.closest('.tpw'))tpPrev()});
 document.addEventListener('click',async e=>{
- const gi=e.target.closest('[data-tpg]');if(gi){$('tpmt').value='animation';$('tpmu').value=TP_BASE+gi.dataset.tpg+'.gif';document.querySelectorAll('.tpg .gi').forEach(x=>x.classList.toggle('on',x===gi));tpPrev();return}
+
+ const bk=e.target.closest('[data-bk]');if(bk){TPB.k=bk.dataset.bk;tpBotFill();return}
+ const gi=e.target.closest('[data-tpg]');if(gi){$('tpmt').value='animation';$('tpmu').value=TP_BASE+gi.dataset.tpg+'_es.mp4';document.querySelectorAll('.tpg .gi').forEach(x=>x.classList.toggle('on',x===gi));tpPrev();return}
  const em=e.target.closest('[data-tpe]');if(em){const t=$('tpt'),a=t.selectionStart;t.setRangeText(em.dataset.tpe,a,t.selectionEnd,'end');t.focus();tpPrev();return}
  const f=e.target.closest('[data-tpf]');if(f){const t=$('tpt'),a=t.selectionStart,z=t.selectionEnd,sel=t.value.slice(a,z)||'texto';let tag=f.dataset.tpf,open,close;
   if(tag=='a'){const u=prompt('Enlace (https://…)','https://');if(!u)return;open='<a href="'+u+'">';close='</a>'}
@@ -788,6 +812,19 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-tp]');if(!b)return;const a=b.dataset.tp;
  try{
  if(a=='bot'){const i=[0,1,2].find(i=>!$('tpbt'+i).value);if(i==null)return;$('tpbt'+i).value='🎮 Jugar ahora';$('tpbu'+i).value='https://t.me/baserush_bot';tpPrev();return}
+ if(a=='bsend'){
+  const link=($('tpbl').value||'').trim();try{localStorage.setItem('tpbl',link)}catch(_){}
+  const i18n={};TP_LN.forEach(([l])=>{const t=($('tpbx_'+l).value||'').trim();if(t)i18n[l]={t,b:($('tpbb_'+l).value||'').trim()}});
+  if(!i18n.es)return msg('tpbm','Escribe el texto en español','e');
+  if(!link)return msg('tpbm','Pega el enlace del canal para el botón','e');
+  if(!/^https:\/\/\S{4,}$/.test(link))return msg('tpbm','El enlace debe empezar por https://','e');
+  let pid=null;const all=$('tpbd').value=='all';
+  if(!all){const{data}=await sb.auth.getUser();pid=data&&data.user&&data.user.id;if(!pid)return msg('tpbm','No se pudo identificar tu cuenta','e')}
+  else if(!await cfm('¿Enviar este aviso con animación a TODOS los jugadores con Telegram?'))return;
+  msg('tpbm','Enviando…');
+  const{data:n,error}=await sb.rpc('admin_notify_media',{p_media:TPB.k,p_i18n:i18n,p_link:link,p_player:pid});
+  if(error)return msg('tpbm',error.message,'e');
+  msg('tpbm',n?`En cola para ${n} jugador${n==1?'':'es'} ✓ — llega en ~1 minuto`:'Ningún jugador con Telegram vinculado recibirá este aviso',n?'o':'e');if(n)toast('Aviso en cola','o');return}
  const ch=($('tpc').value||'').trim();TPS.ch=ch;try{localStorage.setItem('tpch',ch)}catch(_){}
  const call=async body=>{const{data,error}=await sb.functions.invoke('tg-post',{body});if(error){let m=error.message;try{const j=await error.context.json();m=j.error||m}catch(_){}throw new Error(m)}return data};
  if(a=='check'){msg('tpcm','Comprobando…');const r=await call({action:'check',chat_id:ch});
