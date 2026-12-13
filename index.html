@@ -704,6 +704,8 @@ Canjéalo dentro del juego y recibe tu recompensa:
 Escribe aquí el mensaje para la comunidad.`,b:[]}
 };
 const TP_EMO=['🔥','⚔️','🎁','🛠','✨','🚀','🏆','💎','🛡','⏰','🎮','👑','🔔','❤️','💥','🎉'];
+const TP_GIF=[['actualizacion','Actualización'],['mantenimiento','Mantenimiento'],['novedades','Novedades'],['evento','Evento'],['regalo','Regalo'],['nueva_tropa','Nueva tropa']];
+const TP_BASE='https://torven2025-cmd.github.io/Pruebasupa/media/';
 let TPS={ch:(()=>{try{return localStorage.getItem('tpch')}catch(e){return null}})()||'-1003953116486'};
 function tpHtml(t){ // vista previa segura del subconjunto de HTML de Telegram
  let s=String(t).replace(/&(?!(amp|lt|gt|quot);)/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -731,6 +733,7 @@ function vTp(){const v=$('view');
  .tgm code{font-family:ui-monospace,Menlo,monospace}.tgm .sp{background:#7a8aa0;color:transparent;border-radius:4px;cursor:pointer}.tgm .sp.on{background:none;color:inherit}
  .tgm .tm{text-align:right;color:#7e93a8;font-size:11px;padding:0 10px 6px}
  .tgk{display:flex;gap:3px;margin-top:3px;max-width:330px}.tgk span{flex:1;text-align:center;background:#2b5278cc;color:#fff;border-radius:8px;padding:7px 4px;font:600 14px system-ui}
+ .tpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:6px 0 12px}.tpg .gi{padding:0;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:#0b121b;cursor:pointer;display:block;text-align:center}.tpg .gi img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.tpg .gi span{display:block;padding:4px;font-size:12px;color:var(--tx)}.tpg .gi.on{outline:2px solid var(--ac,#6c8cff)}
  #tpt{width:100%;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
  </style>
  <div class=pn><h2>Publicar en Telegram</h2><p class=muted>Crea mensajes con formato, imagen o GIF y botones, y publícalos en tu canal desde el bot. Ves la vista previa en vivo a la derecha.</p>
@@ -742,7 +745,7 @@ function vTp(){const v=$('view');
    <div class="tpb tpe">${TP_EMO.map(e=>`<button type=button data-tpe="${e}">${e}</button>`).join('')}</div>
    <textarea id=tpt rows=14 placeholder="Escribe tu mensaje…"></textarea>
    <div class=row style="justify-content:space-between"><small class=muted id=tpn></small><small class=muted>Si escribes &lt; &gt; &amp; como texto, usa &amp;lt; &amp;gt; &amp;amp;</small></div></div>
-  <div class=pn><h2>Imagen, GIF o video</h2><div class=row>
+  <div class=pn><h2>Imagen, GIF o video</h2><label>Animaciones de Base Rush</label><div class=tpg>${TP_GIF.map(([k,n])=>`<button type=button class=gi data-tpg="${k}" title="${n}"><img src="${TP_BASE}${k}.gif" alt="${n}" loading=lazy><span>${n}</span></button>`).join('')}</div><div class=row>
    <select id=tpmt><option value="">Sin multimedia</option><option value=photo>Imagen</option><option value=animation>GIF / animación</option><option value=video>Video</option></select>
    <input id=tpmu class=grow placeholder="https://… (enlace directo .jpg .png .gif .mp4)"></div>
    <label><input type=checkbox id=tpsp> Ocultar con efecto de spoiler hasta tocar</label>
@@ -775,6 +778,7 @@ function tpPrev(){if(!$('tpv'))return;const d=tpData(),lim=d.media?1024:4096,n=d
 document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('.tpw'))tpPrev()});
 document.addEventListener('change',e=>{if(e.target.id=='tptpl'){const x=TP_TPL[e.target.value];if(!x)return;if($('tpt').value.trim()&&!confirm('¿Reemplazar el texto actual por la plantilla?')){e.target.value='';return}$('tpt').value=x.t;[0,1,2].forEach(i=>{const b=x.b[i];$('tpbt'+i).value=b?b[0]:'';$('tpbu'+i).value=b?b[1]:''});tpPrev()}else if(e.target.closest&&e.target.closest('.tpw'))tpPrev()});
 document.addEventListener('click',async e=>{
+ const gi=e.target.closest('[data-tpg]');if(gi){$('tpmt').value='animation';$('tpmu').value=TP_BASE+gi.dataset.tpg+'.gif';document.querySelectorAll('.tpg .gi').forEach(x=>x.classList.toggle('on',x===gi));tpPrev();return}
  const em=e.target.closest('[data-tpe]');if(em){const t=$('tpt'),a=t.selectionStart;t.setRangeText(em.dataset.tpe,a,t.selectionEnd,'end');t.focus();tpPrev();return}
  const f=e.target.closest('[data-tpf]');if(f){const t=$('tpt'),a=t.selectionStart,z=t.selectionEnd,sel=t.value.slice(a,z)||'texto';let tag=f.dataset.tpf,open,close;
   if(tag=='a'){const u=prompt('Enlace (https://…)','https://');if(!u)return;open='<a href="'+u+'">';close='</a>'}
